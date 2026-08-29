@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlavorCompass — Discover Your Perfect Meal</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Main stylesheet -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════ LOGIN SCREEN ════════════ -->
+<div id="login-screen">
+
+  <!-- LEFT: Hero panel -->
+  <div class="login-left">
+    <div class="login-left-bg">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="">
+    </div>
+    <div class="login-left-overlay"></div>
+    <div class="login-brand">
+      <div class="login-brand-name">Flavor<span>Compass</span></div>
+      <div class="login-brand-tag">Culinary Discovery</div>
+    </div>
+    <div class="login-hero-text">
+      <h2>Your perfect meal<br>is waiting to be <em>discovered</em></h2>
+      <p>Answer a quick quiz, explore 50+ handpicked global recipes, and let AI find exactly what you're craving — every single time.</p>
+      <div class="login-stats">
+        <div class="lst"><div class="ln">50+</div><div class="ll">Recipes</div></div>
+        <div class="lst"><div class="ln">12</div><div class="ll">Cuisines</div></div>
+        <div class="lst"><div class="ln">AI</div><div class="ll">Powered</div></div>
+        <div class="lst"><div class="ln">∞</div><div class="ll">Discoveries</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Form panel -->
+  <div class="login-right">
+    <div class="login-form-wrap">
+
+      <!-- Tab switcher -->
+      <div class="login-tab-row">
+        <button class="ltab on" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+        <button class="ltab" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      </div>
+
+      <!-- Error message -->
+      <div class="login-error" id="login-error">
+        <i class="fas fa-triangle-exclamation"></i>
+        <span id="login-error-msg">Invalid email or password.</span>
+      </div>
+
+      <!-- ── SIGN IN FORM ── -->
+      <div id="form-signin">
+        <div class="login-title">Welcome back 👋</div>
+        <div class="login-subtitle">Sign in to your FlavorCompass account to access your saved recipes and meal plans.</div>
+
+        <div class="lfield">
+          <label>Email Address</label>
+          <input type="email" id="si-email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="lfield">
+          <label>Password</label>
+          <input type="password" id="si-pass" placeholder="••••••••" autocomplete="current-password"
+                 onkeypress="if(event.key==='Enter') doSignIn()">
+        </div>
+        <span class="forgot-link" onclick="showForgot()">Forgot password?</span>
+
+        <button class="login-btn" onclick="doSignIn()">
+          <i class="fas fa-compass"></i> &nbsp;Sign In
+        </button>
+
+        <div class="login-divider">or continue with</div>
+        <div class="social-row">
+          <button class="social-btn" onclick="doSocial('Google')">
+            <svg width="16" height="16" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.5 1.2 8.9 3.2l6.6-6.6C35.5 2.5 30 0 24 0 14.6 0 6.5 5.5 2.5 13.5l7.7 6C12 14 17.6 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.4-4 7.2-10 7.2-17z"/>
+              <path fill="#FBBC05" d="M10.2 28.5A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.5l-7.7-6A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.5 10.8l7.7-6.3z"/>
+              <path fill="#34A853" d="M24 48c6 0 11-2 14.7-5.3l-7.4-5.8c-2 1.4-4.6 2.1-7.3 2.1-6.4 0-11.8-4.3-13.8-10.2l-7.7 6A23.9 23.9 0 0 0 24 48z"/>
+            </svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="doSocial('Apple')">
+            <svg width="15" height="18" viewBox="0 0 814 1000">
+              <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 472.5 0 324.7 0 185.3 0 79.8 29.2 17.6 87.6-9.8c51.2-24.1 103.7-28.7 119.6-28.7 56 0 103.7 25.2 134.9 25.2 28.5 0 82.6-25.2 142.8-25.2 54.6 0 129.9 18.5 175.6 76.8zm-170.5-76c-4.5 0 108.6 44.5 108.6 154.9 0 108.1-100.1 160.7-100.1 160.7 12.5-46.3 18.7-96.2 18.7-146.1 0-55-7.1-104.4-27.2-169.5z"/>
+            </svg>
+            Apple
+          </button>
+        </div>
+
+        <div class="guest-link">
+          <button onclick="enterAsGuest()">Continue as guest →</button>
+        </div>
+        <div class="terms-note">
+          By signing in you agree to our <a>Terms of Service</a> and <a>Privacy Policy</a>
+        </div>
+      </div>
+
+      <!-- ── SIGN UP FORM ── -->
+      <div id="form-signup" style="display:none">
+        <div class="login-title">Join FlavorCompass 🧭</div>
+        <div class="login-subtitle">Create a free account and start discovering meals crafted for your taste.</div>
+
+        <div class="lfield-row">
+          <div class="lfield">
+            <label>First Name</label>
+            <input type="text" id="su-fname" placeholder="Jane">
+          </div>
+          <div class="lfield">
+            <label>Last Name</label>
+            <input type="text" id="su-lname" placeholder="Smith">
+          </div>
+        </div>
+        <div class="lfield">
+          <label>Email Address</label>
+          <input type="email" id="su-email" placeholder="you@example.com">
+        </div>
+        <div class="lfield">
+          <label>Password</label>
+          <input type="password" id="su-pass" placeholder="At least 8 characters"
+                 onkeypress="if(event.key==='Enter') doSignUp()">
+        </div>
+
+        <button class="login-btn" onclick="doSignUp()">
+          <i class="fas fa-user-plus"></i> &nbsp;Create Account
+        </button>
+
+        <div class="login-divider">or sign up with</div>
+        <div class="social-row">
+          <button class="social-btn" onclick="doSocial('Google')">
+            <svg width="16" height="16" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.5 0 6.5 1.2 8.9 3.2l6.6-6.6C35.5 2.5 30 0 24 0 14.6 0 6.5 5.5 2.5 13.5l7.7 6C12 14 17.6 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.4 5.8c4.4-4 7.2-10 7.2-17z"/>
+              <path fill="#FBBC05" d="M10.2 28.5A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.5l-7.7-6A23.9 23.9 0 0 0 0 24c0 3.9.9 7.5 2.5 10.8l7.7-6.3z"/>
+              <path fill="#34A853" d="M24 48c6 0 11-2 14.7-5.3l-7.4-5.8c-2 1.4-4.6 2.1-7.3 2.1-6.4 0-11.8-4.3-13.8-10.2l-7.7 6A23.9 23.9 0 0 0 24 48z"/>
+            </svg>
+            Google
+          </button>
+          <button class="social-btn" onclick="doSocial('Apple')">
+            <svg width="15" height="18" viewBox="0 0 814 1000">
+              <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 472.5 0 324.7 0 185.3 0 79.8 29.2 17.6 87.6-9.8c51.2-24.1 103.7-28.7 119.6-28.7 56 0 103.7 25.2 134.9 25.2 28.5 0 82.6-25.2 142.8-25.2 54.6 0 129.9 18.5 175.6 76.8zm-170.5-76c-4.5 0 108.6 44.5 108.6 154.9 0 108.1-100.1 160.7-100.1 160.7 12.5-46.3 18.7-96.2 18.7-146.1 0-55-7.1-104.4-27.2-169.5z"/>
+            </svg>
+            Apple
+          </button>
+        </div>
+
+        <div class="guest-link">
+          <button onclick="enterAsGuest()">Continue as guest →</button>
+        </div>
+        <div class="terms-note">
+          By creating an account you agree to our <a>Terms of Service</a> and <a>Privacy Policy</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Success overlay -->
+    <div class="login-success-overlay" id="login-success">
+      <div class="success-icon">🧭</div>
+      <div class="success-text">Welcome to FlavorCompass!</div>
+      <div class="success-sub">Preparing your culinary journey…</div>
+    </div>
+  </div>
+
+</div>
+<!-- /login-screen -->
+
+<!-- ════════════ TOPBAR ════════════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-wrap" onclick="goPg('quiz')">
+      <div class="logo-main">Flavor<span>Compass</span></div>
+      <div class="logo-sub">Culinary Discovery</div>
+    </div>
+    <div class="npills">
+      <button class="npill on" onclick="goPg('home')">🏠 Home</button>
+      <button class="npill" onclick="goPg('quiz')">🍳 Quiz</button>
+      <button class="npill" onclick="goPg('favorites')">❤️ Saved</button>
+      <button class="npill" onclick="goPg('pantry')">🥦 Pantry</button>
+      <button class="npill" onclick="goPg('planner')">📅 Planner</button>
+    </div>
+    <div class="topbar-right">
+      <div class="search-pill" onclick="openSearch()">
+        <i class="fas fa-magnifying-glass"></i>
+        <input type="text" id="search-trigger" placeholder="Search recipes..." readonly onclick="openSearch()">
+      </div>
+      <div class="wx-pill" onclick="getWx()">
+        <i class="fas fa-location-dot"></i>
+        <span id="wx-nav">Get weather</span>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">
+        🚪 Logout
+    </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=60" alt="">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=60" alt="">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🧭 Your Personal Culinary Guide</div>
+      <h1>Discover meals <em>made</em><span class="line2">for your exact mood</span></h1>
+      <p class="hero-sub">Answer a playful quiz about your cravings, time &amp; adventure level. We'll find your perfect dish from 50+ handpicked recipes.</p>
+      <button class="hero-cta" onclick="goPg('quiz')">
+        <i class="fas fa-compass"></i> Start the Quiz
+      </button>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num">50+</div><div class="lbl">Recipes</div></div>
+        <div class="hstat"><div class="num">12</div><div class="lbl">Cuisines</div></div>
+        <div class="hstat"><div class="num">AI</div><div class="lbl">Powered</div></div>
+        <div class="hstat"><div class="num">∞</div><div class="lbl">Discoveries</div></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><i class="fas fa-chevron-down"></i></div>
+  </div>
+  <div class="section-wrap">
+    <div class="section-header">
+      <div><h2>Today's <em>Featured</em></h2><p>Handpicked by our culinary team</p></div>
+      <button class="rc-btn" style="width:auto;padding:9px 20px" onclick="goPg('quiz')">See All →</button>
+    </div>
+    <div class="rgrid" id="home-featured"></div>
+  </div>
+</div>
+
+<!-- ════════════ QUIZ PAGE ════════════ -->
+<div class="pg" id="pg-quiz">
+  <div class="quiz-wrap">
+    <div class="quiz-title">
+      <h2>What are you <em>craving</em> today?</h2>
+      <p>Answer a few questions — we'll find your perfect meal ✨</p>
+    </div>
+    <div class="qg">
+      <div class="qcard">
+        <div class="qlabel">⏱️ Cooking Time</div>
+        <div class="sv" id="tval">30 <small>mins</small></div>
+        <input type="range" id="tslider" min="5" max="120" value="30" step="5" oninput="setT(this.value)">
+        <div class="sl-labels"><span>⚡ 5 min</span><span>👨‍🍳 2 hrs</span></div>
+      </div>
+      <div class="qcard">
+        <div class="qlabel">🎢 Adventure Level</div>
+        <div class="sv" id="aval">5 <small>/ 10</small></div>
+        <input type="range" id="aslider" min="1" max="10" value="5" oninput="setA(this.value)">
+        <div class="sl-labels"><span>😌 Comfort</span><span>🌶️ Wild</span></div>
+      </div>
+      <div class="qcard full">
+        <div class="qlabel">🍽️ Cuisine Craving
+          <span style="font-size:9px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--ink2)">(pick any)</span>
+        </div>
+        <div class="cg">
+          <div class="cbtn" data-c="Italian"       onclick="togC(this)"><span class="ce">🍝</span>Italian</div>
+          <div class="cbtn" data-c="Asian"         onclick="togC(this)"><span class="ce">🥢</span>Asian</div>
+          <div class="cbtn" data-c="Mexican"       onclick="togC(this)"><span class="ce">🌮</span>Mexican</div>
+          <div class="cbtn" data-c="American"      onclick="togC(this)"><span class="ce">🍔</span>American</div>
+          <div class="cbtn" data-c="Indian"        onclick="togC(this)"><span class="ce">🍛</span>Indian</div>
+          <div class="cbtn" data-c="Mediterranean" onclick="togC(this)"><span class="ce">🥗</span>Mediterranean</div>
+          <div class="cbtn" data-c="Japanese"      onclick="togC(this)"><span class="ce">🍣</span>Japanese</div>
+          <div class="cbtn" data-c="Thai"          onclick="togC(this)"><span class="ce">🍜</span>Thai</div>
+          <div class="cbtn" data-c="French"        onclick="togC(this)"><span class="ce">🥐</span>French</div>
+          <div class="cbtn" data-c="Middle Eastern" onclick="togC(this)"><span class="ce">🥙</span>Middle East</div>
+          <div class="cbtn" data-c="Chinese"       onclick="togC(this)"><span class="ce">🥟</span>Chinese</div>
+          <div class="cbtn" data-c="Korean"        onclick="togC(this)"><span class="ce">🍱</span>Korean</div>
+        </div>
+      </div>
+      <div class="qcard">
+        <div class="qlabel">🍽️ Meal Type</div>
+        <div class="mg">
+          <div class="mb" data-m="Breakfast" onclick="togM(this)">🌅 Breakfast</div>
+          <div class="mb" data-m="Lunch"     onclick="togM(this)">☀️ Lunch</div>
+          <div class="mb" data-m="Dinner"    onclick="togM(this)">🌙 Dinner</div>
+          <div class="mb" data-m="Snack"     onclick="togM(this)">🍿 Snack</div>
+          <div class="mb" data-m="Dessert"   onclick="togM(this)">🍰 Dessert</div>
+        </div>
+      </div>
+      <div class="qcard">
+        <div class="qlabel">🚫 Dietary</div>
+        <div class="dg">
+          <div class="db" data-d="vegetarian" onclick="togD(this)">🥬 Vegetarian</div>
+          <div class="db" data-d="vegan"      onclick="togD(this)">🌱 Vegan</div>
+          <div class="db" data-d="gluten free" onclick="togD(this)">🌾 Gluten-Free</div>
+          <div class="db" data-d="dairy free" onclick="togD(this)">🥛 Dairy-Free</div>
+          <div class="db" data-d="ketogenic" onclick="togD(this)">🥩 Keto</div>
+          <div class="db" data-d="paleo"     onclick="togD(this)">🫙 Paleo</div>
+        </div>
+      </div>
+      <div class="qcard full" style="background:linear-gradient(135deg,rgba(200,146,42,.08),rgba(196,74,42,.06))">
+        <button class="find-btn" id="quiz-btn" onclick="doQuiz()">
+          <i class="fas fa-compass"></i> FIND MY PERFECT MEAL
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RESULTS PAGE ════════════ -->
+<div class="pg" id="pg-results">
+  <div class="section-wrap">
+    <div class="section-header">
+      <div>
+        <h2>Your <em>Matches</em> 🎯</h2>
+        <p id="results-sub">—</p>
+      </div>
+      <button class="rc-btn" style="width:auto;padding:9px 20px" onclick="goPg('quiz')">← Retake Quiz</button>
+    </div>
+    <div class="wx-banner" id="wx-banner" style="display:none">
+      <i class="fas fa-cloud-sun"></i>
+      <span id="wx-rec">Weather-based recipe recommendations appear here</span>
+      <span style="margin-left:auto;font-size:10px;opacity:0.6;">↻ refresh</span>
+    </div>
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="rgrid" id="results-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════ FAVORITES ════════════ -->
+<div class="pg" id="pg-favorites">
+  <div class="section-wrap">
+    <h2 class="pg-title">My Saved Recipes ❤️</h2>
+    <div class="gold-line"></div>
+    <p class="pg-sub">Your personal recipe collection</p>
+    <div id="fav-grid"></div>
+  </div>
+</div>
+
+<!-- ════════════ PANTRY ════════════ -->
+<div class="pg" id="pg-pantry">
+  <div class="section-wrap">
+    <h2 class="pg-title">My Pantry 🥦</h2>
+    <div class="gold-line"></div>
+    <p class="pg-sub">Check off what's in your kitchen</p>
+    <div class="pantry-layout">
+      <div class="pcard">
+        <div class="pcard-title"><i class="fas fa-box-open" style="color:var(--gold)"></i> Ingredients</div>
+        <p class="pcard-sub">Tick what you have — we'll find recipes you can make right now</p>
+        <div class="ing-grid" id="ing-grid"></div>
+        <div class="add-row">
+          <input type="text" id="custom-ing" placeholder="Add ingredient…" onkeypress="if(event.key==='Enter')addIng()">
+          <button onclick="addIng()">+ Add</button>
+        </div>
+      </div>
+      <div>
+        <div class="pcard" style="margin-bottom:16px">
+          <div class="pcard-title" style="font-size:18px"><i class="fas fa-chart-pie" style="color:var(--gold)"></i> Pantry Stats</div>
+          <div class="stat-grid" id="pant-stats"></div>
+        </div>
+        <div class="pcard">
+          <div class="pcard-title" style="font-size:18px"><i class="fas fa-lightbulb" style="color:var(--gold)"></i> Ready to Cook</div>
+          <p class="pcard-sub">Recipes you can make with your pantry</p>
+          <div class="can-make" id="can-make"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MEAL PLANNER ════════════ -->
+<div class="pg" id="pg-planner">
+  <div class="planner-wrap">
+    <div class="planner-header">
+      <div>
+        <h2 class="pg-title">Meal Planner 📅</h2>
+        <div class="gold-line"></div>
+        <p class="pg-sub">Drag recipe photos onto your week — see your meals come to life</p>
+      </div>
+      <div class="planner-actions">
+        <button class="plan-btn" onclick="genShop()">🛒 Shopping List</button>
+        <button class="plan-btn" onclick="clearWeek()">🗑️ Clear Week</button>
+      </div>
+    </div>
+    <div class="week-grid" id="week-grid"></div>
+    <div class="drag-pool-wrap">
+      <div class="drag-pool-title"><i class="fas fa-hand-point-up"></i> Drag saved recipes onto the calendar</div>
+      <div class="drag-pool" id="drag-pool"></div>
+      <div id="empty-pool" style="display:none" class="empty">
+        <div class="empty-icon">❤</div>
+        <p>Save recipes first to plan your week</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RECIPE MODAL ════════════ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeMod(event)">
+  <div class="modal">
+    <div class="modal-hero">
+      <img id="mod-img" src="" alt="">
+      <div class="modal-hero-overlay"></div>
+      <div class="modal-hero-bottom">
+        <h3 id="mod-title">—</h3>
+        <div class="m-meta" id="mod-meta"></div>
+      </div>
+      <button class="modal-close" onclick="closeMod()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="mod-body"></div>
+  </div>
+</div>
+
+<!-- ════════════ SHOPPING MODAL ════════════ -->
+<div class="shop-overlay" id="shop-overlay" onclick="closeShop(event)">
+  <div class="shop-dialog">
+    <div class="shop-header">
+      <h3>🛒 Shopping List</h3>
+      <button style="background:none;border:none;cursor:pointer;font-size:18px;color:var(--ink2)" onclick="closeShop()">
+        <i class="fas fa-xmark"></i>
+      </button>
+    </div>
+    <div class="shop-body" id="shop-body"></div>
+  </div>
+</div>
+
+<!-- ════════════ SEARCH OVERLAY ════════════ -->
+<div class="search-overlay" id="search-overlay" onclick="closeSearch(event)">
+  <div class="search-box">
+    <div class="search-big">
+      <input type="text" id="search-input" placeholder="Search any dish, ingredient or cuisine…"
+             oninput="doSearch(this.value)" autofocus>
+      <button onclick="closeSearch()">✕</button>
+    </div>
+    <div class="search-results" id="search-results">
+      <div class="sr-empty">Type to search from 50+ recipes…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CHATBOT ════════════ -->
+<button class="chat-fab" onclick="togChat()"><i class="fas fa-robot"></i></button>
+<div class="chat-wrap" id="chatbot">
+  <div class="chat-head">
+    <div class="chat-avatar">🧭</div>
+    <div class="chat-head-info"><strong>FlavorBot</strong><span>● AI Culinary Assistant</span></div>
+    <button onclick="togChat()"><i class="fas fa-xmark"></i></button>
+  </div>
+  <div class="chat-msgs" id="chat-msgs"></div>
+  <div class="chat-input-row">
+    <textarea class="chat-input" id="chat-in" rows="1"
+              placeholder="Ask about any recipe, ingredient or tip…"
+              onkeypress="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"></textarea>
+    <button class="chat-send" onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- Main JavaScript (recipe database + all app logic) -->
+<script src="app.js"></script>
+
+</body>
+</html>
