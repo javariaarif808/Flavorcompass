@@ -35,6 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
+
 session_start();
 
 /**
@@ -59,7 +64,7 @@ function isValidEmail(string $email): bool {
  * Sanitize a string.
  */
 function clean(string $val): string {
-    return htmlspecialchars(strip_tags(trim($val)));
+    return trim($val);
 }
 
 /* ─── DATABASE CONNECTION ────────────────────────────────── */
@@ -183,9 +188,9 @@ function handleLogin(): void {
     $user   = $result->fetch_assoc();
     $stmt->close();
 
-    if (!$user || ($password !== $user['password'] && !password_verify($password, $user['password']))) {
-    respond(false, 'Incorrect email or password.');
-}
+    if (!$user || !password_verify($password, $user['password'])) {
+        respond(false, 'Incorrect email or password.');
+    }
     /* ── Update last_login ── */
     $stmt = $db->prepare('UPDATE users SET last_login = NOW() WHERE id = ?');
     $stmt->bind_param('i', $user['id']);
