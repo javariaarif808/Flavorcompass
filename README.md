@@ -336,6 +336,41 @@ FlavorCompass includes:
 5. 🥕 **Pantry** — Ingredient management
 6. 📅 **Planner** — Weekly meal planning
 
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center">
+      <strong>🏠 Home / Discover</strong><br>
+      <img src="screenshots/01-home.png" alt="FlavorCompass Home" width="450">
+    </td>
+    <td align="center">
+      <strong>🧭 Recipe Discovery Quiz</strong><br>
+      <img src="screenshots/02-quiz.png" alt="FlavorCompass Quiz" width="450">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>🍽️ Personalized Matches</strong><br>
+      <img src="screenshots/03-matches.png" alt="FlavorCompass Matches" width="450">
+    </td>
+    <td align="center">
+      <strong>🥕 Pantry Management</strong><br>
+      <img src="screenshots/04-pantry.png" alt="FlavorCompass Pantry" width="450">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>📅 Interactive Meal Planner</strong><br>
+      <img src="screenshots/05-planner.png" alt="FlavorCompass Meal Planner" width="450">
+    </td>
+    <td align="center">
+      <strong>🤖 FlavorBot Assistant</strong><br>
+      <img src="screenshots/06-flavorbot.png" alt="FlavorCompass FlavorBot" width="450">
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 💡 Key Differentiators
